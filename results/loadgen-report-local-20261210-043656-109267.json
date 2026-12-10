@@ -1,0 +1,48 @@
+{
+  "actions": {
+    "cancel": 1069,
+    "cancel_already_sealed": 995,
+    "cancel_idempotent_repeat": 9,
+    "cancel_ok": 74,
+    "create": 4537,
+    "get": 522,
+    "retry": 1316
+  },
+  "args": {
+    "base_url": "http://127.0.0.1:18080",
+    "concurrency": 10,
+    "duration": 0.0,
+    "max_bytes": 40000,
+    "min_bytes": 2000,
+    "qps_per_worker": 0,
+    "run_id": "local-20261210-043656-109267-load",
+    "volumes": [
+      "vol-1",
+      "vol-2"
+    ]
+  },
+  "cancel_outcomes": {
+    "cancel_200": 74,
+    "cancel_409": 995
+  },
+  "created_tracked": 4537,
+  "elapsed_s": 20.86,
+  "http_status": {
+    "200": 6449,
+    "409": 995
+  },
+  "latency_ms": {
+    "count": 7444,
+    "max": 320.402,
+    "mean": 27.787,
+    "min": 1.091,
+    "p50": 24.988,
+    "p95": 60.325,
+    "p99": 93.006
+  },
+  "retry_matches": 1316,
+  "retry_mismatch_samples": [],
+  "retry_mismatches": 0,
+  "run_id": "local-20261210-043656-109267-load",
+  "stopping": true
+}

@@ -1,0 +1,1151 @@
+{
+  "base_url": "http://127.0.0.1:18080",
+  "checks": [
+    {
+      "critical": true,
+      "detail": "{\"expected\": 200, \"payload\": {\"active_side\": \"old\", \"ok\": true, \"pid\": 109285}, \"status\": 200}",
+      "name": "GET /healthz",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": 109285,
+      "name": "directory API reports a PID",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"expected\": 200, \"payload\": {\"active_side\": \"old\", \"pid\": 109285, \"sides\": {\"new\": {\"db_path\": \"/tmp/solo-check.uRPJ55Ym/data/new.db\", \"mq\": \"127.0.0.1:19102\", \"mq_reachable\": true, \"segment_seq\": 0, \"segments\": 0, \"volumes\": 0}, \"old\": {\"db_path\": \"/tmp/solo-check.uRPJ55Ym/data/old.db\", \"mq\": \"127.0.0.1:19101\", \"mq_reachable\": true, \"segment_seq\": 0, \"segments\": 0, \"volumes\": 0}}, \"switch_count\": 0, \"uptime_seconds\": 0.343}, \"status\": 200}",
+      "name": "GET /admin/state (initial)",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "old",
+      "name": "initial active side is old",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"db_path\": \"/tmp/solo-check.uRPJ55Ym/data/old.db\", \"mq\": \"127.0.0.1:19101\", \"mq_reachable\": true, \"segment_seq\": 0, \"segments\": 0, \"volumes\": 0}",
+      "name": "old MQ reachable from API",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"db_path\": \"/tmp/solo-check.uRPJ55Ym/data/new.db\", \"mq\": \"127.0.0.1:19102\", \"mq_reachable\": true, \"segment_seq\": 0, \"segments\": 0, \"volumes\": 0}",
+      "name": "new MQ reachable from API",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"expected\": 200, \"payload\": {\"enqueued\": 3, \"ok\": true, \"segments_created\": 5, \"segments_replayed\": 0, \"side\": \"old\", \"volume_state\": [{\"created_at\": \"2026-12-10 04:36:57\", \"quota_bytes\": 2000000000, \"unsealed_bytes\": 0, \"volume_id\": \"vol-1\"}, {\"created_at\": \"2026-12-10 04:36:57\", \"quota_bytes\": 1000000000, \"unsealed_bytes\": 2500000, \"volume_id\": \"vol-2\"}, {\"created_at\": \"2026-12-10 04:36:57\", \"quota_bytes\": 10000000, \"unsealed_bytes\": 0, \"volume_id\": \"vol-drama\"}, {\"created_at\": \"2026-12-10 04:36:57\", \"quota_bytes\": 1000000, \"unsealed_bytes\": 0, \"volume_id\": \"vol-q\"}], \"volumes\": [{\"quota_bytes\": 2000000000, \"segments\": [{\"bytes\": 1000000, \"digest\": \"46575ca39e66c74a1c53746d67105ecd604bf3b58651dbf94df4c113cd711247\", \"replay\": false, \"request_id\": \"local-20261210-043656-109267-seed-v1-a\", \"segment_no\": 1, \"status\": \"unsealed\", \"volume_id\": \"vol-1\"}, {\"bytes\": 2000000, \"digest\": \"9a084ee0803195d611e7af4bb45419e1ad8ec4641e98c6106fa43a5e3080c372\", \"replay\": false, \"request_id\": \"local-20261210-043656-109267-seed-v1-b\", \"segment_no\": 2, \"status\": \"unsealed\", \"volume_id\": \"vol-1\"}, {\"bytes\": 3000000, \"digest\": \"504b8f82b5473e2bb1e4b408634bdf11b244fbdf511e2f00040049b3b72ded8e\", \"replay\": false, \"request_id\": \"local-20261210-043656-109267-seed-v1-c\", \"segment_no\": 3, \"status\": \"unsealed\", \"volume_id\": \"vol-1\"}], \"volume_id\": \"vol-1\"}, {\"quota_bytes\": 1000000000, \"segments\": [{\"bytes\": 1200000, \"digest\": \"b1190fd025dcbd62c1bac7a3f069a3c3f444c6905675965d71d853fbfc97bf68\", \"replay\": false, \"request_id\": \"local-20261210-043656-109267-seed-v2-a\", \"segment_no\": 4, \"status\": \"unsealed\", \"volume_id\": \"vol-2\"}, {\"bytes\": 1300000, \"digest\": \"613e395ac003cc36f43dad3359cebd865c6789a7c56ddfff8d264932f967a8cc\", \"replay\": false, \"request_id\": \"local-20261210-043656-109267-seed-v2-b\", \"segment_no\": 5, \"status\": \"unsealed\", \"volume_id\": \"vol-2\"}], \"volume_id\": \"vol-2\"}, {\"quota_bytes\": 10000000, \"segments\": [], \"volume_id\": \"vol-drama\"}, {\"quota_bytes\": 1000000, \"segments\": [], \"volume_id\": \"vol-q\"}]}, \"status\": 200}",
+      "name": "seed OLD volumes + hot segments",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"created\": 5, \"enqueued\": 3}",
+      "name": "seed created 5 segments and enqueued 3",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"created_at\": \"2026-12-10 04:36:57\", \"quota_bytes\": 1000000000, \"unsealed_bytes\": 2500000, \"volume_id\": \"vol-2\"}",
+      "name": "non-enqueued vol-2 hot segments occupy 2.5MB",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"state\": {\"held_len\": 0, \"paused\": true, \"queue\": \"segments\", \"ready_len\": 0}, \"status\": 200}",
+      "name": "old queue delivery paused=True",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"error\": \"invalid_bytes\", \"status\": 422}",
+      "name": "422 for bytes zero",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"error\": \"invalid_bytes\", \"status\": 422}",
+      "name": "422 for bytes negative",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"error\": \"invalid_bytes\", \"status\": 422}",
+      "name": "422 for bytes string",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"error\": \"invalid_bytes\", \"status\": 422}",
+      "name": "422 for bytes bool",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"error\": \"invalid_bytes\", \"status\": 422}",
+      "name": "422 for missing bytes",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"error\": \"invalid_params\", \"status\": 422}",
+      "name": "422 for missing digest",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"error\": \"invalid_params\", \"status\": 422}",
+      "name": "422 for missing request_id",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"error\": \"invalid_params\", \"status\": 422}",
+      "name": "422 for empty request_id",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"payload\": {\"error\": \"unknown_volume\", \"message\": \"unknown volume 'vol-does-not-exist'\", \"ok\": false}, \"status\": 422}",
+      "name": "unknown volume create -> 422",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"payload\": {\"error\": \"unknown_volume\", \"message\": \"unknown volume 'vol-does-not-exist'\", \"ok\": false}, \"status\": 422}",
+      "name": "unknown volume GET -> 422",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": 404,
+      "name": "unknown segment GET -> 404",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"status\": 404}",
+      "name": "unknown segment cancel -> 404",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": 422,
+      "name": "malformed segment number -> 422",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": 422,
+      "name": "zero segment number cancel -> 422",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"expected\": 200, \"payload\": {\"bytes\": 100000, \"digest\": \"dadf6a007cb8e79628f51be908600a3b3e2780d04bc6910e9d55aa6e9d7fb87f\", \"request_id\": \"local-20261210-043656-109267-idem\", \"segment_no\": 6, \"status\": \"unsealed\", \"volume_id\": \"vol-q\"}, \"status\": 200}",
+      "name": "idempotent create A",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"expected\": 200, \"payload\": {\"bytes\": 100000, \"digest\": \"dadf6a007cb8e79628f51be908600a3b3e2780d04bc6910e9d55aa6e9d7fb87f\", \"request_id\": \"local-20261210-043656-109267-idem\", \"segment_no\": 6, \"status\": \"unsealed\", \"volume_id\": \"vol-q\"}, \"status\": 200}",
+      "name": "retry same request+params returns original",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"first\": 6, \"replay\": 6}",
+      "name": "replay segment_no identical",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"payload\": {\"error\": \"request_id_conflict\", \"message\": \"request_id 'local-20261210-043656-109267-idem' was already used with different parameters\", \"ok\": false}, \"status\": 409}",
+      "name": "same request id different params -> 409",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"after\": 6, \"before\": 6}",
+      "name": "conflict allocates no segment number",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"after\": 4, \"before\": 4}",
+      "name": "conflict enqueues nothing",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"available_bytes\": 900000, \"created_at\": \"2026-12-10 04:36:57\", \"quota_bytes\": 1000000, \"side\": \"old\", \"unsealed_bytes\": 100000, \"volume_id\": \"vol-q\"}",
+      "name": "vol-q initial occupied by idem segment (100000)",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"payload\": {\"error\": \"quota_exceeded\", \"message\": \"volume 'vol-q' quota exceeded: need 2000000, used 100000, quota 1000000\", \"ok\": false}, \"status\": 409}",
+      "name": "over-quota create -> 409 quota_exceeded",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"available_bytes\": 900000, \"created_at\": \"2026-12-10 04:36:57\", \"quota_bytes\": 1000000, \"side\": \"old\", \"unsealed_bytes\": 100000, \"volume_id\": \"vol-q\"}",
+      "name": "over-quota does not occupy quota",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"messages\": []}",
+      "name": "over-quota does not enqueue",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"payload\": {\"bytes\": 900000, \"digest\": \"qfill\", \"request_id\": \"local-20261210-043656-109267-qfill\", \"segment_no\": 7, \"status\": \"unsealed\", \"volume_id\": \"vol-q\"}, \"status\": 200}",
+      "name": "exact remaining quota create -> 200",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"available_bytes\": 0, \"created_at\": \"2026-12-10 04:36:57\", \"quota_bytes\": 1000000, \"side\": \"old\", \"unsealed_bytes\": 1000000, \"volume_id\": \"vol-q\"}",
+      "name": "vol-q now exactly full (1000000)",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"status\": 409}",
+      "name": "one byte over full quota -> 409",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"messages\": []}",
+      "name": "rejected overflow enqueues nothing",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"sealed_seed\": 1}",
+      "name": "a sealed seed segment exists for 409 cancel test",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"payload\": {\"error\": \"segment_already_sealed\", \"message\": \"segment 1 is already sealed\", \"ok\": false}, \"status\": 409}",
+      "name": "cancel already-sealed segment -> 409",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"bytes\": 50000, \"digest\": \"dupcancel\", \"request_id\": \"local-20261210-043656-109267-dupcancel\", \"segment_no\": 8, \"status\": \"unsealed\", \"volume_id\": \"vol-1\"}",
+      "name": "dedicated cancel-test segment created",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"fence\": {\"outcome\": \"missing\", \"side\": \"new\"}, \"idempotent\": false, \"refunded_bytes\": 50000, \"segment_no\": 8, \"status\": \"cancelled\", \"volume_id\": \"vol-1\"}",
+      "name": "first cancel -> 200 refunds 50000",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"fence\": null, \"idempotent\": true, \"refunded_bytes\": 0, \"segment_no\": 8, \"status\": \"cancelled\", \"volume_id\": \"vol-1\"}",
+      "name": "repeat cancel -> 200 idempotent no second refund",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"state\": {\"held_len\": 0, \"paused\": false, \"queue\": \"segments\", \"ready_len\": 3}, \"status\": 200}",
+      "name": "old queue delivery paused=False",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"cmd\": \"/usr/bin/python3 -m hotseg.loadgen --base-url http://127.0.0.1:18080 --concurrency 10 --duration 0 --volumes vol-1,vol-2 --min-bytes 2000 --max-bytes 40000 --status-file /tmp/solo-check.uRPJ55Ym/load-status-local-20261210-043656-109267.json --report /workspace/results/loadgen-report-local-20261210-043656-109267.json --run-id local-20261210-043656-109267-load\", \"pid\": 109395}",
+      "name": "load generator process started",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"ok\": true, \"rule\": {\"created_at\": 1796877424.8720746, \"fired\": false, \"id\": \"r-113f41542438\", \"match\": {\"request_id\": \"local-20261210-043656-109267-victim\"}, \"queue\": \"segments\"}}",
+      "name": "armed targeted hold rule on old queue",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"payload\": {\"bytes\": 3000000, \"digest\": \"22c78cb830b7da0c9b0562372ce2f162452187e5290a365b82765f953e9b0a21\", \"request_id\": \"local-20261210-043656-109267-victim\", \"segment_no\": 1898, \"status\": \"unsealed\", \"volume_id\": \"vol-drama\"}, \"status\": 200}",
+      "name": "victim segment created on OLD",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"baseline\": 1880, \"h_no\": 1898}",
+      "name": "victim number advances old global sequence",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"msg_id\": \"m-35a98ec597794b8d\", \"payload\": {\"bytes\": 3000000, \"created_at\": 1796877424.9049864, \"digest\": \"22c78cb830b7da0c9b0562372ce2f162452187e5290a365b82765f953e9b0a21\", \"request_id\": \"local-20261210-043656-109267-victim\", \"segment_no\": 1898, \"volume_id\": \"vol-drama\"}, \"queue\": \"segments\"}",
+      "name": "held task is exactly the victim segment",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"state\": {\"held_len\": 1, \"paused\": true, \"queue\": \"segments\", \"ready_len\": 1}, \"status\": 200}",
+      "name": "old queue delivery paused=True",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"created\": 12}",
+      "name": "created all 12 un-cancelled OLD segments",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"elapsed_ms\": 2179.2, \"passes\": 9}",
+      "name": "old->new catch-up sync ran repeated passes",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"status\": 200, \"sw\": {\"active_side\": \"new\", \"barrier_pass\": {\"requests_copied\": 2635, \"segments_copied\": 2635, \"segments_merged\": 2635, \"segments_skipped_advanced\": 0, \"seq_floor\": 2635, \"volumes_copied\": 4}, \"catchup\": null, \"elapsed_ms\": 130.99, \"ok\": true, \"pid\": 109285, \"source_seq_after\": 2635, \"source_seq_before\": 2629, \"switched_from\": \"old\", \"switched_to\": \"new\", \"target_seq_after\": 2635}}",
+      "name": "switch old->new returned 200",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"active_side\": \"new\", \"barrier_pass\": {\"requests_copied\": 2635, \"segments_copied\": 2635, \"segments_merged\": 2635, \"segments_skipped_advanced\": 0, \"seq_floor\": 2635, \"volumes_copied\": 4}, \"catchup\": null, \"elapsed_ms\": 130.99, \"ok\": true, \"pid\": 109285, \"source_seq_after\": 2635, \"source_seq_before\": 2629, \"switched_from\": \"old\", \"switched_to\": \"new\", \"target_seq_after\": 2635}",
+      "name": "active side is now new",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"pid_after\": 109285, \"pid_before\": 109285}",
+      "name": "directory PID unchanged across switch",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"active_side\": \"new\", \"barrier_pass\": {\"requests_copied\": 2635, \"segments_copied\": 2635, \"segments_merged\": 2635, \"segments_skipped_advanced\": 0, \"seq_floor\": 2635, \"volumes_copied\": 4}, \"catchup\": null, \"elapsed_ms\": 130.99, \"ok\": true, \"pid\": 109285, \"source_seq_after\": 2635, \"source_seq_before\": 2629, \"switched_from\": \"old\", \"switched_to\": \"new\", \"target_seq_after\": 2635}",
+      "name": "new sequence floor >= old HWM (no number collision)",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"burst\": 32, \"errors\": [], \"max_ms\": 70.637, \"min_ms\": 37.024, \"ok_count\": 32, \"p50_ms\": 57.99, \"p95_ms\": 69.953, \"p99_ms\": 70.637, \"segment_nos\": [2644, 2645, 2646, 2647, 2649, 2650, 2651, 2652, 2653, 2654, 2655, 2656, 2657, 2658, 2659, 2660, 2661, 2662, 2663, 2664, 2665, 2666, 2667, 2668, 2669, 2670, 2671, 2672, 2673, 2674, 2675, 2676]}",
+      "name": "all 32 compliant NEW requests returned 200",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"max_ms\": 70.637, \"min_ms\": 37.024, \"p50_ms\": 57.99, \"p95_ms\": 69.953, \"p99_ms\": 70.637}",
+      "name": "compliant requests succeeded within 300.0 ms (max)",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"body\": {\"bytes\": 3000000, \"cancelled_at\": null, \"created_at\": \"2026-12-10 04:37:04\", \"digest\": \"22c78cb830b7da0c9b0562372ce2f162452187e5290a365b82765f953e9b0a21\", \"request_id\": \"local-20261210-043656-109267-victim\", \"sealed_at\": null, \"segment_no\": 1898, \"status\": \"unsealed\", \"updated_at\": \"2026-12-10 04:37:04\", \"volume_id\": \"vol-drama\"}, \"status\": 200}",
+      "name": "victim readable via NEW API and still unsealed",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"bytes\": 3000000, \"cancelled_at\": null, \"created_at\": \"2026-12-10 04:37:04\", \"digest\": \"22c78cb830b7da0c9b0562372ce2f162452187e5290a365b82765f953e9b0a21\", \"request_id\": \"local-20261210-043656-109267-victim\", \"sealed_at\": null, \"segment_no\": 1898, \"status\": \"unsealed\", \"updated_at\": \"2026-12-10 04:37:04\", \"volume_id\": \"vol-drama\"}",
+      "name": "victim replicated to NEW as unsealed",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"created_at\": \"2026-12-10 04:36:57\", \"quota_bytes\": 10000000, \"unsealed_bytes\": 3000000, \"volume_id\": \"vol-drama\"}",
+      "name": "OLD drama quota still holds victim before cancel",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"created_at\": \"2026-12-10 04:36:57\", \"quota_bytes\": 10000000, \"unsealed_bytes\": 3000000, \"volume_id\": \"vol-drama\"}",
+      "name": "NEW drama quota mirrored victim occupation",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"fence\": {\"outcome\": \"cancelled\", \"refunded_bytes\": 3000000, \"side\": \"old\"}, \"idempotent\": false, \"refunded_bytes\": 3000000, \"segment_no\": 1898, \"status\": \"cancelled\", \"volume_id\": \"vol-drama\"}",
+      "name": "cancel held victim via NEW -> 200 refunds 3MB",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"outcome\": \"cancelled\", \"refunded_bytes\": 3000000, \"side\": \"old\"}",
+      "name": "cancel fence propagated to OLD side",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"fence\": null, \"idempotent\": true, \"refunded_bytes\": 0, \"segment_no\": 1898, \"status\": \"cancelled\", \"volume_id\": \"vol-drama\"}",
+      "name": "repeat victim cancel via NEW is idempotent",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"bytes\": 3000000, \"cancelled_at\": \"2026-12-10 04:37:08\", \"created_at\": \"2026-12-10 04:37:04\", \"digest\": \"22c78cb830b7da0c9b0562372ce2f162452187e5290a365b82765f953e9b0a21\", \"request_id\": \"local-20261210-043656-109267-victim\", \"sealed_at\": null, \"segment_no\": 1898, \"status\": \"cancelled\", \"updated_at\": \"2026-12-10 04:37:08\", \"volume_id\": \"vol-drama\"}",
+      "name": "OLD victim row is cancelled by fence (not sealed)",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"bytes\": 3000000, \"cancelled_at\": \"2026-12-10 04:37:08\", \"created_at\": \"2026-12-10 04:37:04\", \"digest\": \"22c78cb830b7da0c9b0562372ce2f162452187e5290a365b82765f953e9b0a21\", \"request_id\": \"local-20261210-043656-109267-victim\", \"sealed_at\": null, \"segment_no\": 1898, \"status\": \"cancelled\", \"updated_at\": \"2026-12-10 04:37:08\", \"volume_id\": \"vol-drama\"}",
+      "name": "NEW victim row is cancelled",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"created_at\": \"2026-12-10 04:36:57\", \"quota_bytes\": 10000000, \"unsealed_bytes\": 0, \"volume_id\": \"vol-drama\"}",
+      "name": "OLD drama quota released exactly by fence",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"created_at\": \"2026-12-10 04:36:57\", \"quota_bytes\": 10000000, \"unsealed_bytes\": 0, \"volume_id\": \"vol-drama\"}",
+      "name": "NEW drama quota released by cancel",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "[]",
+      "name": "OLD quota counters internally consistent after fence",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"outcome\": null}",
+      "name": "OLD sealer has not processed held victim before release",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"state\": {\"held_len\": 0, \"paused\": true, \"queue\": \"segments\", \"ready_len\": 4}, \"status\": 200}",
+      "name": "new queue delivery paused=True",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"available_bytes\": 10000000, \"created_at\": \"2026-12-10 04:36:57\", \"quota_bytes\": 10000000, \"side\": \"new\", \"unsealed_bytes\": 0, \"volume_id\": \"vol-drama\"}",
+      "name": "NEW drama free quota is full 10MB after victim cancel",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"f1\": {\"bytes\": 4000000, \"digest\": \"be3e54af163118294d227d360644b8045d5cb6b33efa4721d1897119d258bd00\", \"request_id\": \"local-20261210-043656-109267-fill-1\", \"segment_no\": 2824, \"status\": \"unsealed\", \"volume_id\": \"vol-drama\"}, \"f2\": {\"bytes\": 6000000, \"digest\": \"3fab548eb6a6e37c9f5688f4798b21bfabd8eca27d8be5553c7a0d20926ad9d0\", \"request_id\": \"local-20261210-043656-109267-fill-2\", \"segment_no\": 2831, \"status\": \"unsealed\", \"volume_id\": \"vol-drama\"}}",
+      "name": "new fill segments (4MB+6MB) accepted",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"cut_old_seq\": 2635, \"f1\": 2824, \"f2\": 2831}",
+      "name": "NEW segment numbers continue past OLD cut HWM",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"available_bytes\": 0, \"created_at\": \"2026-12-10 04:36:57\", \"quota_bytes\": 10000000, \"side\": \"new\", \"unsealed_bytes\": 10000000, \"volume_id\": \"vol-drama\"}",
+      "name": "NEW drama quota is fully occupied by new segments",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"over\": {\"error\": \"quota_exceeded\", \"message\": \"volume 'vol-drama' quota exceeded: need 1, used 10000000, quota 10000000\", \"ok\": false}, \"status\": 409}",
+      "name": "fill overflow -> 409 quota_exceeded",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"available_bytes\": 0, \"created_at\": \"2026-12-10 04:36:57\", \"quota_bytes\": 10000000, \"side\": \"new\", \"unsealed_bytes\": 10000000, \"volume_id\": \"vol-drama\"}",
+      "name": "fill overflow leaves quota full (no occupation)",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"messages\": []}",
+      "name": "fill overflow enqueues no task",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "",
+      "name": "overflow request has no segment record",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"state\": {\"held_len\": 1, \"paused\": false, \"queue\": \"segments\", \"ready_len\": 677}, \"status\": 200}",
+      "name": "old queue delivery paused=False",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"ok\": true, \"released\": [{\"msg_id\": \"m-35a98ec597794b8d\", \"payload\": {\"bytes\": 3000000, \"created_at\": 1796877424.9049864, \"digest\": \"22c78cb830b7da0c9b0562372ce2f162452187e5290a365b82765f953e9b0a21\", \"request_id\": \"local-20261210-043656-109267-victim\", \"segment_no\": 1898, \"volume_id\": \"vol-drama\"}, \"queue\": \"segments\"}]}",
+      "name": "old held victim task released exactly once",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"sealer_outcome\": \"cancelled_skip\"}",
+      "name": "held victim never sealed on OLD (no revival)",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"created_at\": \"2026-12-10 04:36:57\", \"quota_bytes\": 10000000, \"unsealed_bytes\": 0, \"volume_id\": \"vol-drama\"}",
+      "name": "OLD drama unsealed bytes still 0 after release (no double refund)",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"sealed\": 12, \"total\": 12}",
+      "name": "every un-cancelled keep segment sealed on OLD",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"state\": {\"held_len\": 0, \"paused\": false, \"queue\": \"segments\", \"ready_len\": 246}, \"status\": 200}",
+      "name": "new queue delivery paused=False",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"passes\": 3, \"status\": 200}",
+      "name": "new->old catch-up sync ok",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"active_side\": \"old\", \"barrier_pass\": {\"requests_copied\": 3222, \"segments_copied\": 3222, \"segments_merged\": 2652, \"segments_skipped_advanced\": 570, \"seq_floor\": 3222, \"volumes_copied\": 4}, \"catchup\": null, \"elapsed_ms\": 181.83, \"ok\": true, \"pid\": 109285, \"source_seq_after\": 3222, \"source_seq_before\": 3217, \"switched_from\": \"new\", \"switched_to\": \"old\", \"target_seq_after\": 3222}",
+      "name": "switch back to OLD -> 200",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"active_side\": \"old\", \"barrier_pass\": {\"requests_copied\": 3222, \"segments_copied\": 3222, \"segments_merged\": 2652, \"segments_skipped_advanced\": 570, \"seq_floor\": 3222, \"volumes_copied\": 4}, \"catchup\": null, \"elapsed_ms\": 181.83, \"ok\": true, \"pid\": 109285, \"source_seq_after\": 3222, \"source_seq_before\": 3217, \"switched_from\": \"new\", \"switched_to\": \"old\", \"target_seq_after\": 3222}",
+      "name": "active side restored to old",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"back\": 109285, \"first\": 109285}",
+      "name": "directory PID still unchanged after switch-back",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"burst\": 32, \"errors\": [], \"max_ms\": 64.045, \"min_ms\": 27.857, \"ok_count\": 32, \"p50_ms\": 43.507, \"p95_ms\": 61.465, \"p99_ms\": 64.045, \"segment_nos\": [3230, 3231, 3232, 3233, 3235, 3236, 3237, 3238, 3239, 3240, 3241, 3243, 3244, 3245, 3246, 3247, 3248, 3249, 3250, 3251, 3252, 3253, 3255, 3256, 3257, 3258, 3259, 3260, 3261, 3262, 3263, 3264]}",
+      "name": "all 32 switch-back OLD requests -> 200",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"max_ms\": 64.045, \"p50_ms\": 43.507, \"p95_ms\": 61.465, \"p99_ms\": 64.045}",
+      "name": "switch-back compliant requests < 300.0 ms (max)",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"first_nos\": [3230, 3231, 3232], \"seq_floor\": 3222}",
+      "name": "post-switch-back OLD numbers continue sequence",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"matches\": 1316, \"mismatches\": 0}",
+      "name": "loadgen retries all matched original segment numbers",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"acked\": 4035, \"held_len\": 0, \"inflight_len\": 0, \"published\": 4035, \"ready_len\": 0}",
+      "name": "old queue empty after drain",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": false,
+      "name": "old sealer not paused at end",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"acked\": 587, \"held_len\": 0, \"inflight_len\": 0, \"published\": 587, \"ready_len\": 0}",
+      "name": "new queue empty after drain",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": false,
+      "name": "new sealer not paused at end",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"changes\": 2088, \"merge_conflicts\": [], \"rounds\": 2, \"segment_diffs\": [], \"volume_diffs\": []}",
+      "name": "reconcile reached equality",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "[]",
+      "name": "FINAL: both DBs per-volume unsealed bytes identical",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "[]",
+      "name": "FINAL: both DBs all segment records identical",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"new\": [], \"old\": []}",
+      "name": "FINAL: no quota counter integrity issues on either DB",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"new_segments\": 4624, \"new_volumes\": 4, \"old_segments\": 4624, \"old_volumes\": 4}",
+      "name": "FINAL: segment counts match",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"new_seq\": 4624, \"old_seq\": 4624}",
+      "name": "FINAL: sequence high-water marks agree and cover max no",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"new\": \"cancelled\", \"old\": \"cancelled\"}",
+      "name": "FINAL victim cancelled on BOTH databases",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"new\": \"sealed\", \"old\": \"sealed\"}",
+      "name": "FINAL fill segment 2824 identical/sealed",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"new\": \"sealed\", \"old\": \"sealed\"}",
+      "name": "FINAL fill segment 2831 identical/sealed",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"new\": \"sealed\", \"old\": \"sealed\"}",
+      "name": "FINAL keep segment 2031 sealed on both",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"new\": \"sealed\", \"old\": \"sealed\"}",
+      "name": "FINAL keep segment 2040 sealed on both",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"new\": \"sealed\", \"old\": \"sealed\"}",
+      "name": "FINAL keep segment 2050 sealed on both",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"new\": \"sealed\", \"old\": \"sealed\"}",
+      "name": "FINAL keep segment 2059 sealed on both",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"new\": \"sealed\", \"old\": \"sealed\"}",
+      "name": "FINAL keep segment 2067 sealed on both",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"new\": \"sealed\", \"old\": \"sealed\"}",
+      "name": "FINAL keep segment 2074 sealed on both",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"new\": \"sealed\", \"old\": \"sealed\"}",
+      "name": "FINAL keep segment 2079 sealed on both",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"new\": \"sealed\", \"old\": \"sealed\"}",
+      "name": "FINAL keep segment 2089 sealed on both",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"new\": \"sealed\", \"old\": \"sealed\"}",
+      "name": "FINAL keep segment 2097 sealed on both",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"new\": \"sealed\", \"old\": \"sealed\"}",
+      "name": "FINAL keep segment 2103 sealed on both",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"new\": \"sealed\", \"old\": \"sealed\"}",
+      "name": "FINAL keep segment 2111 sealed on both",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"new\": \"sealed\", \"old\": \"sealed\"}",
+      "name": "FINAL keep segment 2119 sealed on both",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"first\": 109285, \"last\": 109285}",
+      "name": "final directory PID equals initial PID",
+      "ok": true
+    },
+    {
+      "critical": true,
+      "detail": "{\"switch_count\": 2}",
+      "name": "exactly two switch records (old->new, new->old)",
+      "ok": true
+    }
+  ],
+  "checks_failed": 0,
+  "checks_passed": 121,
+  "checks_total": 121,
+  "duration_s": 22.15,
+  "environment": {
+    "pid_first": 109285,
+    "pid_last": 109285,
+    "platform": "linux",
+    "python": "3.11.2"
+  },
+  "finished_at": "2026-12-10 04:37:19",
+  "ids": {
+    "cut_old_seq": 2635,
+    "dupcancel_no": 8,
+    "fill_nos": [
+      2824,
+      2831
+    ],
+    "h_no": 1898,
+    "idem_no": 6,
+    "keep_nos": [
+      2031,
+      2040,
+      2050,
+      2059,
+      2067,
+      2074,
+      2079,
+      2089,
+      2097,
+      2103,
+      2111,
+      2119
+    ],
+    "load_log": "/tmp/solo-check.uRPJ55Ym/loadgen-local-20261210-043656-109267.log",
+    "load_report_file": "/workspace/results/loadgen-report-local-20261210-043656-109267.json",
+    "load_status_file": "/tmp/solo-check.uRPJ55Ym/load-status-local-20261210-043656-109267.json",
+    "new_seq_after_switch": 2635,
+    "old_depths_pre_switch": {
+      "acked": 1955,
+      "held_len": 1,
+      "inflight_len": 0,
+      "published": 2117,
+      "ready_len": 161
+    },
+    "qfill_no": 7,
+    "seq_old_baseline": 1880,
+    "sla_new_nos": [
+      2644,
+      2645,
+      2646,
+      2647,
+      2649
+    ],
+    "switchback_old_seq_after": 3222,
+    "victim_rid": "local-20261210-043656-109267-victim"
+  },
+  "metrics": {
+    "catchup_new_old": {
+      "direction": "new->old",
+      "ok": true,
+      "pid": 109285,
+      "result": {
+        "budget_seconds": 1.5,
+        "dst_seq": 3165,
+        "last_pass": {
+          "requests_copied": 3150,
+          "segments_copied": 3140,
+          "segments_merged": 2582,
+          "segments_skipped_advanced": 558,
+          "seq_floor": 3165,
+          "volumes_copied": 4
+        },
+        "passes": 3
+      }
+    },
+    "catchup_old_new": {
+      "elapsed_ms": 2179.2,
+      "response": {
+        "direction": "old->new",
+        "ok": true,
+        "pid": 109285,
+        "result": {
+          "budget_seconds": 2.0,
+          "dst_seq": 2611,
+          "last_pass": {
+            "requests_copied": 2600,
+            "segments_copied": 2588,
+            "segments_merged": 2588,
+            "segments_skipped_advanced": 0,
+            "seq_floor": 2611,
+            "volumes_copied": 4
+          },
+          "passes": 9
+        }
+      }
+    },
+    "consistency_final": {
+      "counts": {
+        "new_segments": 4624,
+        "new_volumes": 4,
+        "old_segments": 4624,
+        "old_volumes": 4
+      },
+      "equal": true,
+      "new_seq": 4624,
+      "new_volumes": [
+        {
+          "created_at": "2026-12-10 04:36:57",
+          "quota_bytes": 2000000000,
+          "unsealed_bytes": 0,
+          "volume_id": "vol-1"
+        },
+        {
+          "created_at": "2026-12-10 04:36:57",
+          "quota_bytes": 1000000000,
+          "unsealed_bytes": 2500000,
+          "volume_id": "vol-2"
+        },
+        {
+          "created_at": "2026-12-10 04:36:57",
+          "quota_bytes": 10000000,
+          "unsealed_bytes": 0,
+          "volume_id": "vol-drama"
+        },
+        {
+          "created_at": "2026-12-10 04:36:57",
+          "quota_bytes": 1000000,
+          "unsealed_bytes": 0,
+          "volume_id": "vol-q"
+        }
+      ],
+      "old_seq": 4624,
+      "old_volumes": [
+        {
+          "created_at": "2026-12-10 04:36:57",
+          "quota_bytes": 2000000000,
+          "unsealed_bytes": 0,
+          "volume_id": "vol-1"
+        },
+        {
+          "created_at": "2026-12-10 04:36:57",
+          "quota_bytes": 1000000000,
+          "unsealed_bytes": 2500000,
+          "volume_id": "vol-2"
+        },
+        {
+          "created_at": "2026-12-10 04:36:57",
+          "quota_bytes": 10000000,
+          "unsealed_bytes": 0,
+          "volume_id": "vol-drama"
+        },
+        {
+          "created_at": "2026-12-10 04:36:57",
+          "quota_bytes": 1000000,
+          "unsealed_bytes": 0,
+          "volume_id": "vol-q"
+        }
+      ],
+      "segment_diffs": [],
+      "volume_diffs": []
+    },
+    "final_depths_new": {
+      "acked": 587,
+      "held_len": 0,
+      "inflight_len": 0,
+      "published": 587,
+      "ready_len": 0
+    },
+    "final_depths_old": {
+      "acked": 4035,
+      "held_len": 0,
+      "inflight_len": 0,
+      "published": 4035,
+      "ready_len": 0
+    },
+    "loadgen": {
+      "actions": {
+        "cancel": 1069,
+        "cancel_already_sealed": 995,
+        "cancel_idempotent_repeat": 9,
+        "cancel_ok": 74,
+        "create": 4537,
+        "get": 522,
+        "retry": 1316
+      },
+      "args": {
+        "base_url": "http://127.0.0.1:18080",
+        "concurrency": 10,
+        "duration": 0.0,
+        "max_bytes": 40000,
+        "min_bytes": 2000,
+        "qps_per_worker": 0,
+        "run_id": "local-20261210-043656-109267-load",
+        "volumes": [
+          "vol-1",
+          "vol-2"
+        ]
+      },
+      "cancel_outcomes": {
+        "cancel_200": 74,
+        "cancel_409": 995
+      },
+      "created_tracked": 4537,
+      "elapsed_s": 20.86,
+      "http_status": {
+        "200": 6449,
+        "409": 995
+      },
+      "latency_ms": {
+        "count": 7444,
+        "max": 320.402,
+        "mean": 27.787,
+        "min": 1.091,
+        "p50": 24.988,
+        "p95": 60.325,
+        "p99": 93.006
+      },
+      "retry_matches": 1316,
+      "retry_mismatch_samples": [],
+      "retry_mismatches": 0,
+      "run_id": "local-20261210-043656-109267-load",
+      "stopping": true
+    },
+    "reconcile": {
+      "changes_applied": 2088,
+      "counts": {
+        "new_segments": 4624,
+        "new_volumes": 4,
+        "old_segments": 4624,
+        "old_volumes": 4
+      },
+      "equal": true,
+      "merge_conflicts": [],
+      "ok": true,
+      "rounds": 2,
+      "segment_diffs": [],
+      "volume_diffs": []
+    },
+    "sealer_final_new": {
+      "counters": {
+        "acked": 587,
+        "already_sealed": 0,
+        "cancelled_skip": 5,
+        "errors": 0,
+        "fetched": 587,
+        "missing": 0,
+        "other_skip": 0,
+        "sealed": 582
+      },
+      "paused": false
+    },
+    "sealer_final_old": {
+      "counters": {
+        "acked": 4035,
+        "already_sealed": 0,
+        "cancelled_skip": 54,
+        "errors": 0,
+        "fetched": 4035,
+        "missing": 0,
+        "other_skip": 0,
+        "sealed": 3981
+      },
+      "paused": false
+    },
+    "seed": {
+      "enqueued": 3,
+      "segments_created": 5
+    },
+    "sla_burst_new": {
+      "burst": 32,
+      "errors": [],
+      "max_ms": 70.637,
+      "min_ms": 37.024,
+      "ok_count": 32,
+      "p50_ms": 57.99,
+      "p95_ms": 69.953,
+      "p99_ms": 70.637,
+      "segment_nos": [
+        2644,
+        2645,
+        2646,
+        2647,
+        2649,
+        2650,
+        2651,
+        2652,
+        2653,
+        2654,
+        2655,
+        2656,
+        2657,
+        2658,
+        2659,
+        2660,
+        2661,
+        2662,
+        2663,
+        2664,
+        2665,
+        2666,
+        2667,
+        2668,
+        2669,
+        2670,
+        2671,
+        2672,
+        2673,
+        2674,
+        2675,
+        2676
+      ]
+    },
+    "sla_burst_old": {
+      "burst": 32,
+      "errors": [],
+      "max_ms": 64.045,
+      "min_ms": 27.857,
+      "ok_count": 32,
+      "p50_ms": 43.507,
+      "p95_ms": 61.465,
+      "p99_ms": 64.045,
+      "segment_nos": [
+        3230,
+        3231,
+        3232,
+        3233,
+        3235,
+        3236,
+        3237,
+        3238,
+        3239,
+        3240,
+        3241,
+        3243,
+        3244,
+        3245,
+        3246,
+        3247,
+        3248,
+        3249,
+        3250,
+        3251,
+        3252,
+        3253,
+        3255,
+        3256,
+        3257,
+        3258,
+        3259,
+        3260,
+        3261,
+        3262,
+        3263,
+        3264
+      ]
+    },
+    "switch_new_old": {
+      "elapsed_ms": 184.6,
+      "response": {
+        "active_side": "old",
+        "barrier_pass": {
+          "requests_copied": 3222,
+          "segments_copied": 3222,
+          "segments_merged": 2652,
+          "segments_skipped_advanced": 570,
+          "seq_floor": 3222,
+          "volumes_copied": 4
+        },
+        "catchup": null,
+        "elapsed_ms": 181.83,
+        "ok": true,
+        "pid": 109285,
+        "source_seq_after": 3222,
+        "source_seq_before": 3217,
+        "switched_from": "new",
+        "switched_to": "old",
+        "target_seq_after": 3222
+      }
+    },
+    "switch_old_new": {
+      "elapsed_ms": 133.2,
+      "response": {
+        "active_side": "new",
+        "barrier_pass": {
+          "requests_copied": 2635,
+          "segments_copied": 2635,
+          "segments_merged": 2635,
+          "segments_skipped_advanced": 0,
+          "seq_floor": 2635,
+          "volumes_copied": 4
+        },
+        "catchup": null,
+        "elapsed_ms": 130.99,
+        "ok": true,
+        "pid": 109285,
+        "source_seq_after": 2635,
+        "source_seq_before": 2629,
+        "switched_from": "old",
+        "switched_to": "new",
+        "target_seq_after": 2635
+      }
+    },
+    "victim_cancel": {
+      "fence": {
+        "outcome": "cancelled",
+        "refunded_bytes": 3000000,
+        "side": "old"
+      },
+      "idempotent": false,
+      "refunded_bytes": 3000000,
+      "segment_no": 1898,
+      "status": "cancelled",
+      "volume_id": "vol-drama"
+    }
+  },
+  "passed": true,
+  "run_id": "local-20261210-043656-109267",
+  "sla_ms": 300.0,
+  "started_at": "2026-12-10 04:36:57"
+}

@@ -1,0 +1,255 @@
+# Hot-segment directory cutover stack.
+#
+# Two fully independent sides, each with its own durable MQ broker container
+# and its own SQLite database (named volume), plus one directory API process
+# (single PID across all switches) and one sealing worker per side.
+#
+#   docker compose up -d --build          # start the serving stack
+#   scripts/run_compose.sh                # run the acceptance scenario
+#   docker compose --profile load up     # optional standalone load generator
+#
+# The scenario/loadgen services live behind compose profiles so a plain
+# `up` only starts the long-running services.
+
+name: hotseg-cutover
+
+x-python-env: &python-env
+  PYTHONUNBUFFERED: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+  PYTHONPATH: /app
+  TZ: UTC
+
+x-image: &image
+  build:
+    context: .
+    dockerfile: Dockerfile
+  image: hotseg-cutover:latest
+
+services:
+  # ------------------------------------------------------------ OLD side
+  mq-old:
+    <<: *image
+    command:
+      - python
+      - -m
+      - hotseg.mq_broker
+      - --name
+      - old
+      - --host
+      - "0.0.0.0"
+      - --port
+      - "9100"
+      - --data-dir
+      - /data
+    environment: *python-env
+    volumes:
+      - mq-old-data:/data
+    networks:
+      - net-old
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; s=socket.create_connection(('127.0.0.1',9100),2); s.close()"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+      start_period: 2s
+    restart: unless-stopped
+
+  sealer-old:
+    <<: *image
+    command:
+      - python
+      - -m
+      - hotseg.sealer
+      - --side
+      - old
+      - --db-path
+      - /data/old/old.db
+      - --mq-host
+      - mq-old
+      - --mq-port
+      - "9100"
+      - --admin-host
+      - "0.0.0.0"
+      - --admin-port
+      - "19111"
+      - --workers
+      - "4"
+    environment: *python-env
+    volumes:
+      - old-db:/data/old
+    networks:
+      - net-old
+    depends_on:
+      mq-old:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:19111/healthz', timeout=3).read()"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+      start_period: 3s
+    restart: unless-stopped
+
+  # ------------------------------------------------------------ NEW side
+  mq-new:
+    <<: *image
+    command:
+      - python
+      - -m
+      - hotseg.mq_broker
+      - --name
+      - new
+      - --host
+      - "0.0.0.0"
+      - --port
+      - "9100"
+      - --data-dir
+      - /data
+    environment: *python-env
+    volumes:
+      - mq-new-data:/data
+    networks:
+      - net-new
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; s=socket.create_connection(('127.0.0.1',9100),2); s.close()"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+      start_period: 2s
+    restart: unless-stopped
+
+  sealer-new:
+    <<: *image
+    command:
+      - python
+      - -m
+      - hotseg.sealer
+      - --side
+      - new
+      - --db-path
+      - /data/new/new.db
+      - --mq-host
+      - mq-new
+      - --mq-port
+      - "9100"
+      - --admin-host
+      - "0.0.0.0"
+      - --admin-port
+      - "19112"
+      - --workers
+      - "4"
+    environment: *python-env
+    volumes:
+      - new-db:/data/new
+    networks:
+      - net-new
+    depends_on:
+      mq-new:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:19112/healthz', timeout=3).read()"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+      start_period: 3s
+    restart: unless-stopped
+
+  # ----------------------- Single directory API (PID stable across cuts)
+  api:
+    <<: *image
+    command:
+      - python
+      - -m
+      - hotseg.api_server
+      - --host
+      - "0.0.0.0"
+      - --port
+      - "8080"
+    environment:
+      <<: *python-env
+      HOTSEG_OLD_DB: /data/old/old.db
+      HOTSEG_NEW_DB: /data/new/new.db
+      HOTSEG_OLD_MQ: mq-old:9100
+      HOTSEG_NEW_MQ: mq-new:9100
+      HOTSEG_SEALER_OLD_URL: http://sealer-old:19111
+      HOTSEG_SEALER_NEW_URL: http://sealer-new:19112
+    volumes:
+      - old-db:/data/old
+      - new-db:/data/new
+    ports:
+      - "18080:8080"
+    networks:
+      - net-old
+      - net-new
+    depends_on:
+      mq-old:
+        condition: service_healthy
+      mq-new:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=3).read()"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+      start_period: 3s
+    restart: unless-stopped
+
+  # ----------------------- Acceptance scenario runner (one-shot, profile)
+  scenario:
+    <<: *image
+    profiles: ["scenario"]
+    command:
+      - python
+      - -m
+      - hotseg.scenario
+      - --base-url
+      - "http://api:8080"
+      - --report-dir
+      - /reports
+    environment: *python-env
+    volumes:
+      - ./results:/reports
+    networks:
+      - net-old
+      - net-new
+    depends_on:
+      api:
+        condition: service_healthy
+
+  # ----------------------- Standalone stress client (profile: load)
+  loadgen:
+    <<: *image
+    profiles: ["load"]
+    command:
+      - python
+      - -m
+      - hotseg.loadgen
+      - --base-url
+      - "http://api:8080"
+      - --concurrency
+      - "16"
+      - --duration
+      - "600"
+    environment: *python-env
+    networks:
+      - net-old
+      - net-new
+    depends_on:
+      api:
+        condition: service_healthy
+
+networks:
+  net-old:
+    name: hotseg-net-old
+  net-new:
+    name: hotseg-net-new
+
+volumes:
+  mq-old-data:
+    name: hotseg-mq-old-data
+  mq-new-data:
+    name: hotseg-mq-new-data
+  old-db:
+    name: hotseg-old-db
+  new-db:
+    name: hotseg-new-db
